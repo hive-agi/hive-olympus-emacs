@@ -18,4 +18,11 @@
   ;;   clojure -Sdeps "$(cat local.deps.edn)" -M:probe
   :probe {:extra-paths ["dev" "test"]
           :jvm-opts ["-Xmx1g"]
-          :main-opts ["-m" "hive-olympus-emacs.probe"]}}}
+          :main-opts ["-m" "hive-olympus-emacs.probe"]}
+
+  ;; Release tasks (clojure -T:build <task>): coordinates in version.edn,
+  ;; the version floor in VERSION. release.yml drives verify-license, bump
+  ;; and deploy.
+  :build {:deps {io.github.hive-agi/hive-build {:mvn/version "0.3.5"}}
+          :jvm-opts ["-Xmx1g"]
+          :ns-default hive-build.api}}}
