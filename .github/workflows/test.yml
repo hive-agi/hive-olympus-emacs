@@ -3,7 +3,7 @@ name: test
 # The hermetic suite only. It resolves entirely from Clojars, so it runs on a
 # clean checkout with no sibling working trees present.
 #
-# Not gated: the :probe alias, which drives a real Emacs daemon. No release job either; the brick is a manifest with no src/.
+# Not gated: the :probe alias, which drives a real Emacs daemon. Publishing is release.yml's job: this brick is a manifest with no src/, released to Clojars as a resources-only jar.
 on:
   push:
     branches: [main]
