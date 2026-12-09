@@ -1,4 +1,4 @@
-{:paths ["resources"]
+{:paths ["src" "resources"]
 
  ;; Sibling checkouts during development go in the untracked local.deps.edn:
  ;;   clojure -Sdeps "$(cat local.deps.edn)" -M:test
