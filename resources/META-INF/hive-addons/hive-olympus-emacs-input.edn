@@ -1,0 +1,14 @@
+{:addon/id "hive.olympus.emacs.input"
+ :addon/kind :addon
+ :addon/type :native
+ :addon/version "0.1.0-SNAPSHOT"
+ :addon/init-ns "hive-olympus-emacs.input"
+ :addon/init-fn "addon-ctor"
+ :addon/config {:input/eval-fn hive-emacs.client/eval-elisp!
+                :input/key "s"
+                :input/poll-ms 1000}
+ :addon/capabilities #{:olympus-input :health-reporting}
+ :addon/dependencies #{"hive.olympus" "hive.emacs"}
+ :addon/description "Type to an agent from Emacs: the key s in *hive:olympus/flow* asks for a line in the minibuffer and sends it to the followed agent through hive.olympus's :olympus/say!, over hive-vessel's :ui/prompt"
+ :addon/maturity :experimental
+ :addon/trust-class :foss}
