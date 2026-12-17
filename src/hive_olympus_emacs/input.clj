@@ -26,7 +26,8 @@
                       hive-emacs.client/eval-elisp!
      :input/key       the key, default \"s\"
      :input/poll-ms   tick period, default 1000; <= 0 runs no ticker
-     :input/from      origin given to say!, default \"human\"
+     :input/from      principal of the :human origin this vessel layer
+                      stamps on every say!, default \"human\"
 
    Hooks: :olympus.emacs.input/tick! (one tick now) and
           :olympus.emacs.input/status."
@@ -34,7 +35,8 @@
             [hive-addon.protocol :as addon]
             [hive-olympus.harness :as harness]
             [hive-vessel.core :as v]
-            [hive-vessel.prompt :as p])
+            [hive-vessel.prompt :as p]
+            [hive-olympus.origin :as origin])
   (:import (java.util.concurrent Executors ScheduledExecutorService ThreadFactory TimeUnit)))
 
 ;; SPDX-License-Identifier: MIT
@@ -76,9 +78,11 @@
    :prompt/trigger {:panel/id flow-panel-id :key key}})
 
 (defn say-message
-  "The :olympus/say! argument for one answered reply op."
+  "The :olympus/say! argument for one answered reply op. The vessel layer
+   stamps the origin: a key the operator typed is a :human origin whose
+   principal is FROM (hive-olympus >= 0.2.8 refuses a say without one)."
   [{:keys [agent-id] :prompt/keys [answer]} from]
-  {:agent-id agent-id :text answer :from from})
+  {:agent-id agent-id :text answer :origin (origin/human-origin from)})
 
 (defn feedback-op
   "A minibuffer line saying what became of one message."

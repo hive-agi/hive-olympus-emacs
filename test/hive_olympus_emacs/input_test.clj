@@ -13,6 +13,7 @@
             [hive-addon.mount.port :as mount-port]
             [hive-addon.protocol :as addon]
             [hive-olympus-emacs.input :as input]
+            [hive-olympus.origin :as origin]
             [hive-vessel.prompt :as p]
             [hive-vessel.wire :as wire]))
 
@@ -24,6 +25,17 @@
 (def grid-panel
   {:op :ui/show-panel :panel/id "olympus/tab-1"
    :doc {:doc/title "Olympus  tab 1/1" :doc/blocks []}})
+
+(def human
+  "The origin the vessel layer stamps on a line the operator typed: the
+   shape hive-olympus.origin/valid-origin? accepts (hive-olympus >= 0.2.8)."
+  {:origin/kind :human :origin/principal "human"})
+
+(deftest a-typed-line-carries-a-valid-human-origin
+  (let [msg (input/say-message {:agent-id "ling-1" :prompt/answer "hi"} "human")]
+    (is (= human (:origin msg)))
+    (is (not (contains? msg :from)) "no free :from: the core reads only :origin")
+    (is (origin/valid-origin? (:origin msg)))))
 
 (deftest the-followed-agent-is-read-off-the-flow-panel
   (is (= "ling-7" (input/followed-agent [grid-panel (flow-panel "ling-7")])))
@@ -83,8 +95,8 @@
       (type! "olympus/say/ling-1" "then wait")
       (type! "forged" "never asked")
       (let [r (input/tick! ports state {})]
-        (is (= [{:agent-id "ling-1" :text "stop and report" :from "human"}
-                {:agent-id "ling-1" :text "then wait" :from "human"}]
+        (is (= [{:agent-id "ling-1" :text "stop and report" :origin human}
+                {:agent-id "ling-1" :text "then wait" :origin human}]
                @said))
         (is (= [true true] (mapv :sent? (:sent r))))
         (is (= [{:op :ui/notify :message "sent to ling-1"} {:op :ui/notify :message "sent to ling-1"}]
@@ -94,7 +106,7 @@
       (type! "olympus/say/ling-1" "typed before the move")
       (let [r (input/tick! ports state {})]
         (is (= [:drain :withdraw :ask] (:steps r)))
-        (is (= {:agent-id "ling-1" :text "typed before the move" :from "human"} (last @said))
+        (is (= {:agent-id "ling-1" :text "typed before the move" :origin human} (last @said))
             "an answer goes to the agent it was typed to")
         (is (= #{"olympus/say/ling-2"} @open))))
     (testing "the follow ends: the key is withdrawn and later ticks touch nothing"
@@ -211,7 +223,7 @@
       (is (not (str/includes? (last @evaluated) "olympus/say\" :agent-id")) "the reply op stays in the JVM")
       (reset! emacs-queue [["olympus/say/ling-3" "olá, report"]])
       (let [r (tick!)]
-        (is (= [{:agent-id "ling-3" :text "olá, report" :from "human"}] @said))
+        (is (= [{:agent-id "ling-3" :text "olá, report" :origin human}] @said))
         (is (= [true] (mapv :sent? (:sent r)))))
       (is (= :ok (:status (addon/health brick))))
       (finally

@@ -25,8 +25,10 @@ resources/META-INF/hive-addons/hive-olympus-emacs-input.edn
 mounts `hive-olympus-emacs.input` (addon `hive.olympus.emacs.input`). While
 hive.olympus follows an agent (`olympus follow`), pressing `s` in
 `*hive:olympus/flow*` asks `Say to <agent>: ` in the minibuffer. The line goes
-to that agent's running loop through hive.olympus's `:olympus/say!` hook, from
-`human`. The minibuffer then says `sent to <agent>` or `not sent to <agent>:
+to that agent's running loop through hive.olympus's `:olympus/say!` hook. The
+brick is the vessel layer, so it stamps the origin itself: every say carries
+`:origin {:origin/kind :human :origin/principal "human"}` (hive-olympus 0.2.8
+refuses a say with no valid origin and never reads a free `:from`). The minibuffer then says `sent to <agent>` or `not sent to <agent>:
 <why>`. An empty line or `C-g` sends nothing.
 
 The brick uses hive-vessel's `:ui/prompt`, so nothing reads input inside an
@@ -39,10 +41,10 @@ just before the move still goes to the agent it was typed to.
 
 Config: `:input/eval-fn` (default `hive-emacs.client/eval-elisp!`),
 `:input/key` (default `"s"`), `:input/poll-ms` (default 1000; 0 runs no
-ticker), `:input/from` (default `"human"`).
+ticker), `:input/from` (the origin's principal, default `"human"`).
 
-Needs hive-vessel with `:ui/prompt`, and hive-olympus with `:olympus/say!` and
-`:olympus/panels`.
+Needs hive-vessel >= 0.2.6 (`:ui/prompt`), and hive-olympus >= 0.2.8
+(`:olympus/say!` with the host-stamped origin, and `:olympus/panels`).
 
 ### Live check (operator)
 
