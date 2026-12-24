@@ -23,6 +23,6 @@
   ;; Release tasks (clojure -T:build <task>): coordinates in version.edn,
   ;; the version floor in VERSION. release.yml drives verify-license, bump
   ;; and deploy.
-  :build {:deps {io.github.hive-agi/hive-build {:mvn/version "0.3.5"}}
+  :build {:deps {io.github.hive-agi/hive-build {:mvn/version "0.3.7"}}
           :jvm-opts ["-Xmx1g"]
           :ns-default hive-build.api}}}
