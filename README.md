@@ -1,5 +1,14 @@
 # hive-olympus-emacs
 
+<!-- hive-badges -->
+
+[![Clojars Project](https://img.shields.io/clojars/v/io.github.hive-agi/hive-olympus-emacs.svg)](https://clojars.org/io.github.hive-agi/hive-olympus-emacs)
+[![cljdoc](https://cljdoc.org/badge/io.github.hive-agi/hive-olympus-emacs)](https://cljdoc.org/d/io.github.hive-agi/hive-olympus-emacs/CURRENT)
+[![release](https://github.com/hive-agi/hive-olympus-emacs/actions/workflows/release.yml/badge.svg)](https://github.com/hive-agi/hive-olympus-emacs/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+
+<!-- /hive-badges -->
+
 Olympus in Emacs. This brick has no code: it is one manifest that mounts
 `hive-olympus.harness/addon-ctor` for the host `hive.emacs`. The core
 (`hive.olympus`) renders the agent grid as one `:ui/show-panel` per tab.
